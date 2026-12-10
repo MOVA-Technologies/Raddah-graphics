@@ -25,11 +25,20 @@ const SERVICES=[
  ['Social Media Management','social','Planning, posting, design and community replies across Facebook, Instagram and TikTok.']];
 /* Replace img:'' with e.g. 'assets/images/work1.jpg' to show real photos. */
 const WORKS=[
- ['Restaurant menu flyer','Graphic Design','',1],['Event banner set','Printing','',0],['Fashion brand identity','Branding','',1],
- ['Product launch advert','Video','',0],['Wedding highlight reel','Video','',1],['AI promo campaign','AI Ads','',0],
- ['Retail social media pack','Social Media','',1],['Branded business cards','Printing','',0],['School poster series','Graphic Design','',0],
- ['Logo and colour system','Branding','',0],['Monthly content calendar','Social Media','',0],['AI product visuals','AI Ads','',0]];
+ ['Luxury brand identity','Branding','work-brand-identity-mockup.jpg',1,'Luxury brand identity mockup with stationery and logo'],
+ ['Creative poster design','Graphic Design','work-creative-poster-design.jpg',1,'Creative graphic design poster on a wall'],
+ ['Business card branding','Printing','work-business-card-branding.jpg',0,'Professional branded business cards'],
+ ['Premium packaging design','Printing','work-product-packaging-design.jpg',0,'Premium product packaging design'],
+ ['Billboard advertising','Advertising','work-billboard-advertising-mockup.jpg',1,'Billboard advertising mockup in a city'],
+ ['Social media campaign','Social Media','work-social-media-campaign.jpg',1,'Social media design campaign on a phone'],
+ ['Logo design presentation','Branding','work-logo-presentation.jpg',0,'Modern logo design presentation'],
+ ['Magazine cover design','Graphic Design','work-magazine-cover-design.jpg',0,'Creative magazine cover design']];
+const SIMG=[['service-graphic-design-workspace','Graphic design creative workspace'],['service-printing-machine','Professional printing machine'],['service-brand-identity','Luxury branding identity materials'],['service-video-production-studio','Professional video production studio'],['service-video-editing-workspace','Video editing workspace with monitors'],['service-ai-advertising-design','AI advertising creative design'],['service-content-creation-studio','Content creation studio setup'],['service-social-media-marketing','Social media marketing design']];
 const REVIEWS=[['“Replace with a real customer review about the quality of work and delivery.”','Customer name, Business'],['“Replace with a real review about the design or printing experience.”','Customer name, Business'],['“Replace with a real review about video or social media work.”','Customer name, Business']];
+
+const st=document.createElement('style');st.textContent=`.card .vis{height:190px;overflow:hidden}.card .vis img,.studio .hp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.card .vis img{transition:.5s}.card:hover .vis img{transform:scale(1.07)}.tile img{transition:.5s}.tile:hover img{transform:scale(1.05)}
+.hero{background:linear-gradient(rgba(0,0,0,.55),#000),url(assets/images/bg-black-orange-abstract.jpg) center/cover}.pg{background:linear-gradient(rgba(0,0,0,.8),#000),url(assets/images/bg-orange-neon-light.jpg) center/cover}#ftr{background:linear-gradient(rgba(13,13,13,.92),#0d0d0d),url(assets/images/bg-black-luxury-technology.jpg) center/cover}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}.ph figure{border-radius:var(--r);overflow:hidden;background:var(--k3);border:1px solid #2a2a2a}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover}.ph figcaption{padding:.8rem 1rem;color:var(--m);font-size:.9rem}`;document.head.append(st);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const page=document.body.dataset.page;
 const wa=t=>`https://wa.me/${SITE.wa}?text=${encodeURIComponent(t)}`;
@@ -47,8 +56,8 @@ $('#ftr').innerHTML=`<div class="wrap"><div class="fg"><div><img src="assets/log
 <p class="copy">© ${new Date().getFullYear()} Raddah Graphics. All rights reserved.</p></div>
 <a class="wa" href="${wa('Hello Raddah Graphics, I would like to make an enquiry.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 2a8 8 0 11-4.2 14.800l-.4-.2-2.400.7.700-2.300-.3-.4A8 8 0 0112 4zm-3 3.500c-.3 0-.7.1-1 .6-.4.600-.5 1.300-.2 2.100.9 2.500 3 4.300 5.300 5.100.8.300 1.400.2 1.900-.2.400-.4.600-.9.5-1.300l-1.800-.9c-.3-.1-.5 0-.7.200l-.6.700c-.5-.2-2-1-2.700-2.600l.5-.6c.2-.2.200-.4.100-.7L9.600 7.700c-.1-.2-.3-.2-.6-.2z"/></svg></a>`;
 /* renderers */
-$$('[data-render=services]').forEach(el=>{const n=+el.dataset.limit||8;el.innerHTML=SERVICES.slice(0,n).map((s,i)=>`<article class="card rv" id="s${i}"><div class="vis" style="--g:${G[i%6]}">${svg(s[1])}</div><div class="bd"><h3>${s[0]}</h3><p>${s[2]}</p><a class="btn sm" href="contact.html?service=${encodeURIComponent(s[0])}#enquiry">Enquire about this</a></div></article>`).join('')});
-const tile=(w,i)=>`<button class="tile rv" data-cat="${w[1]}" data-i="${i}" style="--g:${G[i%6]}" aria-label="Preview ${w[0]}">${w[2]?`<img src="${w[2]}" alt="${w[0]}" loading="lazy">`:''}<span>${w[0]}<small>${w[1]}</small></span></button>`;
+$$('[data-render=services]').forEach(el=>{const n=+el.dataset.limit||8;el.innerHTML=SERVICES.slice(0,n).map((s,i)=>`<article class="card rv" id="s${i}"><div class="vis" style="--g:${G[i%6]}">${svg(s[1])}<img src="assets/images/${SIMG[i][0]}.jpg" alt="${SIMG[i][1]}" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="bd"><h3>${s[0]}</h3><p>${s[2]}</p><a class="btn sm" href="contact.html?service=${encodeURIComponent(s[0])}#enquiry">Enquire about this</a></div></article>`).join('')});
+const tile=(w,i)=>`<button class="tile rv" data-cat="${w[1]}" data-i="${i}" style="--g:${G[i%6]}" aria-label="Preview ${w[0]}"><img src="assets/images/${w[2]}" alt="${w[4]}" loading="lazy" decoding="async" onerror="this.remove()"><span>${w[0]}<small>${w[1]} · Illustrative</small></span></button>`;
 $$('[data-render=works]').forEach(el=>{const f=el.dataset.featured!==undefined;el.innerHTML=WORKS.map((w,i)=>[w,i]).filter(x=>!f||x[0][3]).slice(0,f?4:99).map(x=>tile(x[0],x[1])).join('')});
 $$('[data-render=reviews]').forEach(el=>el.innerHTML=REVIEWS.map(r=>`<blockquote class="quote rv"><p>${r[0]}</p><small>${r[1]}</small></blockquote>`).join(''));
 $$('[data-render=marquee]').forEach(el=>{const t=SERVICES.map(s=>`<span>${s[0]}</span>`).join('');el.innerHTML=`<div>${t}${t}</div>`});
@@ -57,7 +66,7 @@ const fl=$('#filters');if(fl){const cats=['All',...new Set(WORKS.map(w=>w[1]))];
  fl.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',fl).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.tile').forEach(t=>t.hidden=b.textContent!=='All'&&t.dataset.cat!==b.textContent)}}
 /* lightbox */
 const lb=document.createElement('dialog');lb.setAttribute('aria-label','Project preview');document.body.append(lb);
-document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){const w=WORKS[t.dataset.i];lb.innerHTML=`<button class="x" aria-label="Close preview">✕</button><div class="big" style="--g:${G[t.dataset.i%6]}">${w[2]?`<img src="${w[2]}" alt="${w[0]}">`:''}</div><div class="cap"><div><h3>${w[0]}</h3><small class="o">${w[1]}</small></div><a class="btn sm" href="contact.html?service=${encodeURIComponent(w[1])}#enquiry">Order something similar</a></div>`;lb.showModal();return}
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){const w=WORKS[t.dataset.i];lb.innerHTML=`<button class="x" aria-label="Close preview">✕</button><div class="big" style="--g:${G[t.dataset.i%6]}"><img src="assets/images/${w[2]}" alt="${w[4]}" onerror="this.remove()"></div><div class="cap"><div><h3>${w[0]}</h3><small class="o">${w[1]} · Illustrative visual, not a client project</small></div><a class="btn sm" href="contact.html?service=${encodeURIComponent(w[1])}#enquiry">Order something similar</a></div>`;lb.showModal();return}
  if(e.target===lb||e.target.closest('.x'))lb.close()});
 /* contact form: validates, then opens WhatsApp or email (no backend needed) */
 const f=$('#enq');if(f){const sel=f.service;SERVICES.forEach(s=>sel.add(new Option(s[0],s[0])));sel.add(new Option('Other / not sure','Other'));
