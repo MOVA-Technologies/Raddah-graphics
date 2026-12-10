@@ -35,7 +35,7 @@ const page=document.body.dataset.page;
 const wa=t=>`https://wa.me/${SITE.wa}?text=${encodeURIComponent(t)}`;
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
 const NAV=[['index.html','Home','home'],['about.html','About','about'],['services.html','Services','services'],['portfolio.html','Our Works','portfolio'],['why-us.html','Why Choose Us','why'],['contact.html','Contact','contact']];
-$('#hdr').innerHTML=`<div class="wrap nav"><a class="brand" href="index.html" aria-label="Raddah Graphics home"><img src="assets/logo.jpg" alt="Raddah Graphics logo" width="46" height="46"></a>
+$('#hdr').innerHTML=`<div class="wrap nav"><a class="brand" href="index.html" aria-label="Raddah Graphics home"><img src="assets/logo.jpg" alt="Raddah Graphics logo" width="46" height="46"><span class="bt">RADDAH <b>GRAPHICS</b></span></a>
 <button class="burger" aria-expanded="false" aria-controls="nv" aria-label="Open menu">☰</button>
 <nav aria-label="Main"><ul class="links" id="nv">${NAV.map(n=>`<li><a href="${n[0]}"${n[2]===page?' aria-current="page"':''}>${n[1]}</a></li>`).join('')}<li><a class="btn sm" href="contact.html#enquiry">Start a project</a></li></ul></nav></div>`;
 const bg=$('.burger'),nv=$('#nv');bg.onclick=()=>{const o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰'};
